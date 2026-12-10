@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Formulaire de suppression d'une personne (route "/formDelete"). Fichier dans "templates" (slide 115). -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <!-- Fichier CSS dans le dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container formBox">
+        <!-- action = route qui reçoit les données (slide 121) ; method="POST" (slides 131-132) -->
+        <form action="/deletePerson" method="POST">
+            <p>
+                <label for="id">ID :</label>
+                <!-- name="id" : lu côté serveur avec request.form["id"] (slide 132). L'ID est le numéro de la ligne (colonne N°) -->
+                <input type="number" id="id" name="id" min="1" required>
+            </p>
+            <p>
+                <!-- Le bouton submit envoie le formulaire vers /deletePerson (slides 121 et 131) -->
+                <input type="submit" value="Supprimer" class="btn btnBleu">
+                <!-- Annuler : lien vers la route "/" (slides 105-108) -->
+                <a href="/" class="btn btnBleu">Annuler</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

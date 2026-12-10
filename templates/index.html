@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Page d'accueil (route "/") : le tableau des personnes. Ce fichier est dans le dossier "templates" (slide 115). -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask - Persons</title>
+    <!-- Les fichiers CSS sont dans le dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <table id="tablePersons">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Boucle Jinja : le serveur génère une ligne <tr> par personne de la liste "persons" (boucle for Jinja : slide 140) -->
+                {% for person in persons %}
+                <tr>
+                    <!-- loop.index est une variable de Jinja : elle vaut 1, 2, 3... et donne donc le numéro de ligne, calculé dynamiquement (principe de la boucle : slide 140) -->
+                    <td>{{ loop.index }}</td>
+                    <!-- Les doubles accolades affichent la valeur d'une variable envoyée par app.py (slides 128 et 140) -->
+                    <td>{{ person["nom"] }}</td>
+                    <td>{{ person["prenom"] }}</td>
+                    <td>{{ person["points"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Zone de résumé : variables "lignes" et "points" envoyées par render_template (slides 126 et 128) -->
+        <div id="resume">
+            <span id="nbLignes">{{ lignes }} ligne(s)</span>
+            <span id="totalPoints">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- Boutons de contrôle : chaque lien appelle une route définie dans app.py (routes : slides 105-108) -->
+        <div id="controles">
+            <a href="/dataJson" class="btn btnConsole">Console Tableau</a>
+            <a href="/formDelete" class="btn btnSupprimer">Supprimer</a>
+            <a href="/formAdd" class="btn btnAjouter">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>

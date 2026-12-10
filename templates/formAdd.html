@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Formulaire d'ajout d'une personne (route "/formAdd"). Fichier dans "templates" (slide 115). -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <!-- Fichier CSS dans le dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container formBox">
+        <!-- action = la route qui va recevoir les données (slide 121) ; method="POST" = les données sont envoyées dans le corps de la requête (slides 131-132) -->
+        <form action="/addPerson" method="POST">
+            <p>
+                <label for="nom">Nom :</label>
+                <!-- L'attribut name="nom" est la clé qu'on lit côté serveur avec request.form["nom"] (slide 132) -->
+                <input type="text" id="nom" name="nom" required>
+            </p>
+            <p>
+                <label for="prenom">Prénom :</label>
+                <!-- name="prenom" : lu avec request.form["prenom"] (slide 132) -->
+                <input type="text" id="prenom" name="prenom" required>
+            </p>
+            <p>
+                <label for="points">Points :</label>
+                <!-- name="points" : lu avec request.form["points"] (slide 132) -->
+                <input type="number" id="points" name="points" min="0" required>
+            </p>
+            <p>
+                <!-- Le bouton submit envoie le formulaire vers /addPerson (slides 121 et 131) -->
+                <input type="submit" value="Ajouter" class="btn btnBleu">
+                <!-- Annuler : simple lien vers la route "/" (retour à l'accueil, routes : slides 105-108) -->
+                <a href="/" class="btn btnBleu">Annuler</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

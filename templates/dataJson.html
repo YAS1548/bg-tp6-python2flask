@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Page qui affiche le JSON des données (route "/dataJson"). Fichier dans "templates" (slide 115). -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau - JSON</title>
+    <!-- Fichier CSS dans le dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container formBox">
+        <!-- data_json est le texte JSON fabriqué dans app.py avec json.dumps (slide 33) ; on l'affiche avec les doubles accolades Jinja (slides 128 et 134) -->
+        <p id="jsonData">{{ data_json }}</p>
+        <p>
+            <!-- Bouton Retour : lien vers la route "/" (slides 105-108) -->
+            <a href="/" class="btn btnBleu">Retour</a>
+        </p>
+    </div>
+</body>
+</html>
