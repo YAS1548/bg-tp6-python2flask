@@ -1,14 +1,14 @@
-import json  #(modules : slides 46-50, JSON : slide 33)
+import json 
 from flask import Flask, render_template, request  # On importe Flask (slide 98), render_template (slide 113) et request pour lire un formulaire (slide 132)
 
 app = Flask(__name__)  # (slide 99)
 
 # Liste de dictionnaires "persons" : chaque dictionnaire a les clés nom, prenom, points (listes : slides 26-27, dictionnaires : slide 31, liste de dictionnaires : slide 32)
-persons = [  # On ouvre la liste (les éléments sont séparés par des virgules)
-    {"nom": "nom1", "prenom": "prenom1", "points": 5},  # Première personne : un dictionnaire clé:valeur (slide 31)
-    {"nom": "nom2", "prenom": "prenom2", "points": 10},  # Deuxième personne
-    {"nom": "nom3", "prenom": "prenom3", "points": 15}  # Troisième personne (pas de virgule après le dernier élément)
-]  # On ferme la liste
+persons = [ s)
+    {"nom": "nom1", "prenom": "prenom1", "points": 5},  
+    {"nom": "nom2", "prenom": "prenom2", "points": 10},  
+    {"nom": "nom3", "prenom": "prenom3", "points": 15} 
+] 
 
 
 def calculer_totaux():  # On définit une fonction (slide 41) qui calcule le nombre de lignes et le total des points
@@ -73,4 +73,4 @@ def dataJson():  # Fonction associée à la route /dataJson
 
 
 if __name__ == "__main__":  
-    app.run(debug=True)  # On démarre le serveur Flask 
+    app.run(debug=True)  
