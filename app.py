@@ -72,5 +72,5 @@ def dataJson():  # Fonction associée à la route /dataJson
     return render_template("dataJson.html", data_json=data_json)  # On envoie le texte JSON au template pour l'afficher avec {{ }} (slides 126 et 128)
 
 
-if __name__ == "__main__":  # Ce bloc s'exécute seulement quand on lance directement "py app.py" (structure d'un programme Python : slide 56)
-    app.run(debug=True)  # On démarre le serveur Flask : il écoute sur le port 5000 (slides 89-92) ; debug=True recharge le serveur à chaque modification
+if __name__ == "__main__":  
+    app.run(debug=True)  # On démarre le serveur Flask 
